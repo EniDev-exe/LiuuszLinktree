@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liuusz</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Variáveis de Cores */
+      :root {
+        --bg-escuro: #1a2421;
+        --box-bg: rgba(32, 48, 41, 0.85); 
+        --cor-primaria: #c8863f; 
+        --sombra-primaria: #824920; 
+        --texto-cor: #e4e6eb;
+        --cor-destaque: #3cb8ff; 
+        --sombra-destaque: #1b6794;
+      }
+
+      /* Reset e Configurações Globais */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Nunito", sans-serif;
+      }
+
+      body {
+
+        background-image:
+          linear-gradient(135deg, rgba(36, 32, 26, 0.9), rgba(20, 16, 13, 0.9)),
+          url("wallpaper.png");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-color: var(--bg-escuro);
+        color: var(--texto-cor);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      /* Container Principal */
+      .container-perfil {
+        background: var(--box-bg);
+        backdrop-filter: blur(12px);
+        border: 2px solid #3a5245;
+        border-radius: 24px;
+        padding: 40px 20px;
+        width: 100%;
+        max-width: 450px;
+        text-align: center;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        animation: entradaSuave 0.8s ease-out;
+      }
+
+      @keyframes entradaSuave {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Foto de Perfil */
+      .avatar {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        border: 4px solid var(--cor-primaria);
+        padding: 4px;
+        background: var(--bg-escuro);
+        margin-bottom: 15px;
+        box-shadow: 0 0 25px rgba(200, 125, 63, 0.3);
+        transition: transform 0.3s ease;
+        object-fit: cover;
+      }
+
+      .avatar:hover {
+        transform: scale(1.05) rotate(5deg);
+      }
+
+      /* Textos */
+      h1 {
+        font-size: 28px;
+        font-weight: 900;
+        margin-bottom: 5px;
+        color: #ffffff;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+      }
+
+      p.bio {
+        font-size: 16px;
+        color: #a0b0a8;
+        margin-bottom: 30px;
+      }
+
+      /* Área de Links */
+      .area-links {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      /* Estilo dos Botões */
+      .botao-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--cor-primaria);
+        color: #ffffff;
+        text-decoration: none;
+        padding: 16px 20px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 16px;
+        transition: all 0.15s ease;
+        position: relative;
+        box-shadow:
+          0 6px 0 var(--sombra-primaria),
+          0 10px 15px rgba(0, 0, 0, 0.3);
+        border: 2px solid #fa8d52;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .botao-link:active {
+        transform: translateY(6px);
+        box-shadow:
+          0 0px 0 var(--sombra-primaria),
+          0 4px 5px rgba(0, 0, 0, 0.3);
+      }
+
+      .botao-link:hover {
+        filter: brightness(1.1);
+      }
+
+      /* Animação de Brilho Mágico nos Botões */
+      .botao-link::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.4) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: skewX(-25deg);
+        animation: brilhoMagico 5s infinite;
+      }
+
+      @keyframes brilhoMagico {
+        0% {
+          left: -100%;
+        }
+        15% {
+          left: 200%;
+        }
+        100% {
+          left: 200%;
+        }
+      }
+
+      /* Seção do QR Code */
+      .secao-qr {
+        margin-top: 30px;
+        padding-top: 25px;
+        border-top: 2px dashed #3a5245;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .botao-qr {
+        background-color: transparent;
+        color: var(--cor-destaque);
+        border: 2px solid var(--cor-destaque);
+        box-shadow: 0 6px 0 var(--sombra-destaque);
+      }
+
+      .botao-qr:active {
+        box-shadow: 0 0px 0 var(--sombra-destaque);
+      }
+
+      #imagem-qr {
+        display: none;
+        width: 150px;
+        height: 150px;
+        border-radius: 12px;
+        border: 4px solid var(--cor-destaque);
+        padding: 5px;
+        background: white;
+        animation: entradaSuave 0.3s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container-perfil">
+      <img
+        src="./avatar.png"
+        alt="Foto de perfil"
+        class="avatar"
+      />
+
+      <h1>Liuusz</h1>
+      <p class="bio">Criador de Conteúdo de Hytale ⚔️</p>
+
+      <div class="area-links" id="container-de-links"></div>
+
+      <!--<div class="secao-qr">
+        <button class="botao-link botao-qr" id="btn-toggle-qr">
+          📷 Mostrar QR Code
+        </button>
+        <img
+          src="https://via.placeholder.com/150x150.png?text=QR+CODE"
+          alt="Meu QR Code"
+          id="imagem-qr"
+        />
+      </div>
+    </div>-->
+
+    <script>
+      /* GERENCIADOR DE LINKS
+           Você pode adicionar infinitos links dentro desta lista.
+           Basta copiar o formato de um e colar logo abaixo!
+        */
+      const meusLinks = [
+        {
+          titulo: "🎥 Meu Canal no YouTube",
+          url: "https://www.youtube.com/@liuusz",
+        },
+        {
+          titulo: "⚔️ Meu TikTok",
+          url: "https://www.tiktok.com/@oliuusz",
+        },
+        {
+          titulo: "📷 Meu Instagram",
+          url: "https://www.instagram.com/oliuusz/",
+        },
+        {
+          titulo: "✨ Apoie meu trabalho",
+          url: "https://livepix.gg/oliuusz",
+        },
+      ];
+
+      // Lógica para gerar os botões
+      const containerLinks = document.getElementById("container-de-links");
+
+      meusLinks.forEach((link) => {
+        const botao = document.createElement("a");
+        botao.href = link.url;
+        botao.target = "_blank";
+        botao.className = "botao-link";
+        botao.textContent = link.titulo;
+        containerLinks.appendChild(botao);
+      });
+
+      // Lógica para exibir/ocultar o QR Code com animação
+      const btnQr = document.getElementById("btn-toggle-qr");
+      const imgQr = document.getElementById("imagem-qr");
+
+      btnQr.addEventListener("click", () => {
+        if (imgQr.style.display === "none" || imgQr.style.display === "") {
+          imgQr.style.display = "block";
+          btnQr.textContent = "Ocultar QR Code";
+        } else {
+          imgQr.style.display = "none";
+          btnQr.textContent = "📷 Mostrar QR Code";
+        }
+      });
+    </script>
+  </body>
+</html>
